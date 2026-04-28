@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:background="@drawable/float_console_bg"
+    android:orientation="vertical"
+    android:padding="3dp"
+    android:gravity="center_horizontal">
+
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+        <TextView
+            android:id="@+id/time_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="00:00:00.000"
+            android:textColor="#333333"
+            android:textSize="12sp"
+            android:fontFamily="monospace"
+            android:textStyle="bold"
+            android:contentDescription="当前时间"
+            android:layout_marginLeft="5dp" 
+            android:layout_marginRight="7dp" />
+        <ImageButton
+            android:id="@+id/btn_opacity"
+            android:layout_width="20dp"
+            android:layout_height="20dp"
+            android:background="@drawable/btn_circle_gray"
+            android:src="@android:drawable/ic_menu_more"
+            android:scaleType="centerInside"
+            android:contentDescription="透明度"
+            android:layout_marginRight="5dp"  />
+
+    </LinearLayout>
+
+    <ProgressBar
+        android:id="@+id/progress_bar"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="4dp"
+        android:layout_marginTop="4dp"
+        android:layout_marginLeft="5dp" 
+        android:layout_marginRight="5dp"
+        android:max="100"
+        android:progress="0"
+        android:progressDrawable="@drawable/progress_bar_drawable" />
+
+    <View
+        android:id="@+id/dec_text"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_marginTop="4dp"
+        android:background="#E0E0E0" />
+
+
+
+    <LinearLayout
+        android:id="@+id/recording_controls"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginTop="5dp"
+        android:layout_marginBottom="5dp"
+        android:spacing="6dp">
+        <ImageButton
+            android:id="@+id/btn_record"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:background="@drawable/btn_circle_red"
+            android:src="@drawable/ic_record"
+            android:scaleType="centerInside"
+            android:contentDescription="录制"
+            android:layout_marginRight="8dp" />
+
+        <ImageButton
+            android:id="@+id/btn_stop"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:background="@drawable/btn_circle_red"
+            android:src="@drawable/ic_stop"
+            android:scaleType="centerInside"
+            android:contentDescription="结束"
+            android:layout_marginRight="8dp"
+            android:visibility="gone" />
+
+        <ImageButton
+            android:id="@+id/btn_cancel"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:background="@drawable/btn_circle_gray"
+            android:src="@android:drawable/ic_menu_close_clear_cancel"
+            android:scaleType="centerInside"
+            android:contentDescription="取消"
+            android:layout_marginRight="8dp"
+            android:visibility="gone" />
+
+        <ImageButton
+            android:id="@+id/btn_swipe_record"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:background="@drawable/btn_circle_green"
+            android:src="@drawable/ic_swipe"
+            android:scaleType="centerInside"
+            android:contentDescription="滑动录制"
+            android:layout_marginRight="8dp"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/playback_controls"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginTop="5dp"
+        android:layout_marginBottom="5dp"
+        android:spacing="6dp"
+        android:visibility="gone">
+        <ImageButton
+            android:id="@+id/btn_play"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:background="@drawable/btn_circle_blue"
+            android:src="@drawable/ic_play"
+            android:scaleType="centerInside"
+            android:contentDescription="播放"
+            android:layout_marginRight="8dp" />
+
+        <ImageButton
+            android:id="@+id/btn_pause"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:background="@drawable/btn_circle_blue"
+            android:src="@drawable/ic_pause"
+            android:scaleType="centerInside"
+            android:contentDescription="暂停"
+            android:layout_marginRight="8dp"
+            android:visibility="gone" />
+
+        <ImageButton
+            android:id="@+id/btn_end"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:background="@drawable/btn_circle_red"
+            android:src="@drawable/ic_stop"
+            android:scaleType="centerInside"
+            android:contentDescription="结束"
+            android:layout_marginRight="8dp"
+            android:visibility="gone" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/default_controls"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:layout_marginTop="5dp"
+        android:layout_marginBottom="5dp"
+        android:spacing="6dp">
+        <ImageButton
+            android:id="@+id/btn_record_default"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:background="@drawable/btn_circle_red"
+            android:src="@drawable/ic_record"
+            android:scaleType="centerInside"
+            android:contentDescription="录制"
+            android:layout_marginRight="8dp" />
+        <ImageButton
+            android:id="@+id/btn_play_default"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:background="@drawable/btn_circle_blue"
+            android:src="@drawable/ic_play"
+            android:scaleType="centerInside"
+            android:contentDescription="播放"
+            android:layout_marginRight="8dp" />
+
+        <ImageButton
+            android:id="@+id/btn_pointer"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:background="@drawable/btn_circle_gray"
+            android:src="@drawable/ic_pointer"
+            android:scaleType="centerInside"
+            android:contentDescription="指针"
+            android:layout_marginRight="8dp" />
+
+        <ImageButton
+            android:id="@+id/btn_hide"
+            android:layout_width="24dp"
+            android:layout_height="24dp"
+            android:background="@drawable/btn_circle_gray"
+            android:src="@drawable/ic_hide"
+            android:scaleType="centerInside"
+            android:contentDescription="隐藏" />
+    </LinearLayout>
+
+    <Spinner
+        android:id="@+id/task_spinner"
+        android:layout_width="match_parent"
+        android:layout_height="28dp"
+        android:layout_marginBottom="5dp"
+        android:layout_marginLeft="5dp" 
+        android:layout_marginRight="5dp"
+        android:background="@drawable/spinner_bg"
+        android:popupBackground="@drawable/spinner_popup_bg"
+        android:textSize="8sp"
+        android:paddingLeft="4dp"
+        android:paddingRight="4dp"
+        android:ellipsize="middle" 
+        android:singleLine="true" />
+</LinearLayout>

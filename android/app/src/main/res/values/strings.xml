@@ -1,3 +1,4 @@
 <resources>
     <string name="app_name">AutoClicker</string>
+    <string name="accessibility_service_description">AutoClicker无障碍服务用于自动点击和手势录制回放功能</string>
 </resources>
