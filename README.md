@@ -1,97 +1,118 @@
-This is a new [**React Native**](https://reactnative.dev) project, bootstrapped using [`@react-native-community/cli`](https://github.com/react-native-community/cli).
+# AutoClicker
 
-# Getting Started
+Android 自动点击应用 — 录制操作，自动回放。基于 React Native + Kotlin 构建。
 
-> **Note**: Make sure you have completed the [Set Up Your Environment](https://reactnative.dev/docs/set-up-your-environment) guide before proceeding.
+## 功能特性
 
-## Step 1: Start Metro
+- **操作录制** — 通过无障碍服务捕获点击、长按、滑动，自动去重
+- **自动回放** — 解析任务文件，按步骤顺序执行手势注入，支持暂停/恢复/停止
+- **坐标适配** — 归一化坐标存储，回放时按屏幕尺寸还原，多分辨率通用
+- **悬浮控制台** — 全局悬浮窗，实时时钟、录制/播放控制、进度显示
+- **任务管理** — 可视化编辑 + JSON 代码编辑双模式，分类管理、批量操作
+- **指针指示器** — 可拖拽指针覆盖层，实时显示操作位置，点击复制坐标
+- **日志系统** — 录制/播放事件记录，按任务过滤，支持导出
 
-First, you will need to run **Metro**, the JavaScript build tool for React Native.
+## 技术栈
 
-To start the Metro dev server, run the following command from the root of your React Native project:
+| 层级 | 技术 |
+|------|------|
+| 前端框架 | React Native 0.85.1 |
+| 语言 | TypeScript 5.8+ / Kotlin |
+| 状态管理 | Zustand 5.0 + persist + AsyncStorage |
+| 导航 | React Navigation 7 |
+| 手势处理 | react-native-gesture-handler |
+| 持久化 | AsyncStorage / SharedPreferences |
+| 构建 | Metro / Gradle |
+| 测试 | Jest 29 |
 
-```sh
-# Using npm
-npm start
+## 环境要求
 
-# OR using Yarn
+- Node.js >= 22.11.0
+- Android SDK（API 24+，即 Android 7.0）
+- Yarn
+
+## 快速开始
+
+```bash
+# 安装依赖
+yarn install
+
+# 启动 Metro 开发服务器
 yarn start
-```
 
-## Step 2: Build and run your app
-
-With Metro running, open a new terminal window/pane from the root of your React Native project, and use one of the following commands to build and run your Android or iOS app:
-
-### Android
-
-```sh
-# Using npm
-npm run android
-
-# OR using Yarn
+# 构建 & 运行 Android（需连接设备或启动模拟器）
 yarn android
+
+# 运行测试
+yarn test
+
+# 代码检查
+yarn lint
 ```
 
-### iOS
+## 权限说明
 
-For iOS, remember to install CocoaPods dependencies (this only needs to be run on first clone or after updating native deps).
+应用运行需要以下权限：
 
-The first time you create a new project, run the Ruby bundler to install CocoaPods itself:
+| 权限 | 用途 |
+|------|------|
+| 无障碍服务 | 捕获触摸事件 & 注入手势（核心依赖） |
+| 悬浮窗权限 | 显示全局悬浮控制台 |
+| 电池优化豁免 | 后台持续运行 |
+| 前台服务 | 保持应用后台存活 |
 
-```sh
-bundle install
+首次启动时应用会分步引导授权，未授予无障碍服务权限时功能不可用。
+
+## 项目结构
+
+```
+AutoClicker/
+├── App.tsx                    # RN 应用入口
+├── src/
+│   ├── components/            # 可复用组件
+│   ├── screens/               # 页面组件
+│   ├── hooks/                 # 自定义 Hooks（任务管理、权限等）
+│   ├── services/              # 服务层（原生模块桥接、日志）
+│   ├── store/                 # Zustand 状态管理
+│   ├── navigation/            # 导航配置
+│   ├── constants/             # 常量（颜色、间距、字体）
+│   ├── types/                 # TypeScript 类型定义
+│   └── utils/                 # 工具函数（坐标转换、校验等）
+├── android/
+│   └── app/src/main/java/com/autoclicker/
+│       ├── AccessibilityService/   # 无障碍服务（事件捕获）
+│       ├── FloatWindow/            # 悬浮窗管理
+│       ├── ForegroundService/      # 前台服务
+│       ├── GestureInjector/        # 手势注入
+│       ├── NativeModules/          # RN 原生模块桥接
+│       ├── PermissionManager/      # 权限管理
+└──     └── Utils/                  # 工具类（坐标、任务处理等）
 ```
 
-Then, and every time you update your native dependencies, run:
+## 架构概览
 
-```sh
-bundle exec pod install
-```
+**数据流：**
 
-For more information, please visit [CocoaPods Getting Started guide](https://guides.cocoapods.org/using/getting-started.html).
+1. **录制** — 用户操作 → 无障碍服务捕获 → 归一化坐标存储 → 生成 JSON 任务 → 持久化
+2. **播放** — 选择任务 → 解析 JSON → 坐标适配屏幕 → TaskStepProcessor 处理 → GestureInjector 注入手势 → 更新进度
+3. **通信** — Kotlin 通过 DeviceEventManagerModule 向 JS 层发送事件（录制状态、步骤、播放进度等）
 
-```sh
-# Using npm
-npm run ios
+**状态管理（Zustand Stores）：**
 
-# OR using Yarn
-yarn ios
-```
+- `useTaskStore` — 任务列表、当前任务
+- `usePermissionStore` — 权限状态
+- `useRecordingStore` — 录制状态
+- `usePlaybackStore` — 播放状态
+- `useCategoryStore` — 分类列表（持久化）
+- `useSettingsStore` — 设置项（持久化）
 
-If everything is set up correctly, you should see your new app running in the Android Emulator, iOS Simulator, or your connected device.
+## 相关文档
 
-This is one way to run your app — you can also build it directly from Android Studio or Xcode.
+| 文档 | 说明 |
+|------|------|
+| [DESIGN_SPEC.md](./DESIGN_SPEC.md) | UI 设计规范 |
+| [USER_GUIDE.md](./USER_GUIDE.md) | 用户指南 |
 
-## Step 3: Modify your app
+## 许可证
 
-Now that you have successfully run the app, let's make changes!
-
-Open `App.tsx` in your text editor of choice and make some changes. When you save, your app will automatically update and reflect these changes — this is powered by [Fast Refresh](https://reactnative.dev/docs/fast-refresh).
-
-When you want to forcefully reload, for example to reset the state of your app, you can perform a full reload:
-
-- **Android**: Press the <kbd>R</kbd> key twice or select **"Reload"** from the **Dev Menu**, accessed via <kbd>Ctrl</kbd> + <kbd>M</kbd> (Windows/Linux) or <kbd>Cmd ⌘</kbd> + <kbd>M</kbd> (macOS).
-- **iOS**: Press <kbd>R</kbd> in iOS Simulator.
-
-## Congratulations! :tada:
-
-You've successfully run and modified your React Native App. :partying_face:
-
-### Now what?
-
-- If you want to add this new React Native code to an existing application, check out the [Integration guide](https://reactnative.dev/docs/integration-with-existing-apps).
-- If you're curious to learn more about React Native, check out the [docs](https://reactnative.dev/docs/getting-started).
-
-# Troubleshooting
-
-If you're having issues getting the above steps to work, see the [Troubleshooting](https://reactnative.dev/docs/troubleshooting) page.
-
-# Learn More
-
-To learn more about React Native, take a look at the following resources:
-
-- [React Native Website](https://reactnative.dev) - learn more about React Native.
-- [Getting Started](https://reactnative.dev/docs/environment-setup) - an **overview** of React Native and how setup your environment.
-- [Learn the Basics](https://reactnative.dev/docs/getting-started) - a **guided tour** of the React Native **basics**.
-- [Blog](https://reactnative.dev/blog) - read the latest official React Native **Blog** posts.
-- [`@facebook/react-native`](https://github.com/facebook/react-native) - the Open Source; GitHub **repository** for React Native.
+本项目仅供学习和研究使用。
